@@ -1,0 +1,36 @@
+export interface UserData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  token: string;
+}
+
+export const getStoredUser = (): UserData | null => {
+  if (typeof window === 'undefined') return null;
+  
+  const userStr = localStorage.getItem('user');
+  if (!userStr) return null;
+  
+  try {
+    return JSON.parse(userStr);
+  } catch {
+    return null;
+  }
+};
+
+export const setStoredUser = (user: UserData): void => {
+  if (typeof window === 'undefined') return;
+  localStorage.setItem('user', JSON.stringify(user));
+};
+
+export const clearStoredUser = (): void => {
+  if (typeof window === 'undefined') return;
+  localStorage.removeItem('user');
+};
+
+export const getToken = (): string | null => {
+  const user = getStoredUser();
+  return user?.token || null;
+};
+
